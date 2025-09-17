@@ -3,7 +3,7 @@ CFLAGS ?= -O3 -std=c11 -Wall -Wextra -pedantic -DNDEBUG
 AR ?= ar
 RANLIB ?= ranlib
 
-PREFIX ?= ./build
+PREFIX ?= ./build/
 LIBNAME = libmpmc_ring.a
 
 SRC = mpmc_ring.c
@@ -11,7 +11,7 @@ OBJ = $(SRC:.c=.o)
 
 .PHONY: all clean install test
 
-all: $(PREFIX)/$(LIBNAME)
+all: $(PREFIX)/$(LIBNAME) test
 
 $(PREFIX)/$(LIBNAME): $(OBJ)
 	@mkdir -p $(PREFIX)
@@ -26,7 +26,7 @@ install: all
 	cp -f mpmc_ring.h $(PREFIX)/include/
 
 clean:
-	rm -f $(OBJ) $(PREFIX)/$(LIBNAME)
+	rm -rf $(OBJ) $(PREFIX) test_mpmc
 
 test: all
 	$(CC) $(CFLAGS) -DTEST_MAIN -o test_mpmc test_mpmc.c $(PREFIX)/$(LIBNAME) -lpthread
